@@ -1,4 +1,4 @@
-import LinkButton from "./LinkButton";
+import LinkButton from "./ui/LinkButton";
 
 const DESCRIPTION_LIMIT = 100;
 const EXTRA_PHOTO_LIMIT = 3;
