@@ -14,23 +14,32 @@ app.get("/", (req, res) => {
 });
 
 app.get("/trips", (req, res) => {
-  let keywords = req.query.keywords;
-
-  if (keywords === undefined) {
+  const keywords = req.query.keywords ?? "";
+  if (typeof keywords !== "string") {
     return res.status(400).json({
-      message: "Please send keywords parameter in the URL endpoint",
+      message: "The keywords parameter must be a string",
     });
   }
 
-  const regexKeywords = keywords.split(" ").join("|");
-  const regex = new RegExp(regexKeywords, "ig");
-  const results = trips.filter((trip) => {
-    return (
-      trip.title.match(regex) ||
-      trip.description.match(regex) ||
-      trip.tags.filter((tag) => tag.match(regex)).length
-    );
-  });
+  const searchTerms = keywords
+    .trim()
+    .toLocaleLowerCase()
+    .split(/\s+/)
+    .filter(Boolean);
+  const results =
+    searchTerms.length === 0
+      ? trips
+      : trips.filter((trip) => {
+          const searchableText = [
+            trip.title,
+            trip.description,
+            ...trip.tags,
+          ]
+            .join(" ")
+            .toLocaleLowerCase();
+
+          return searchTerms.some((term) => searchableText.includes(term));
+        });
 
   return res.json({
     data: results,

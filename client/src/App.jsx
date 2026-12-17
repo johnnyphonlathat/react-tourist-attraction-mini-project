@@ -1,7 +1,7 @@
-import "./App.css";
+import Page from "./pages/Page";
 
 function App() {
-  return <div className="App">{/* Start coding here */}</div>;
+  return <Page />;
 }
 
 export default App;
