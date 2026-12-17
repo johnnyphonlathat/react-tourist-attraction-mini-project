@@ -1,3 +1,5 @@
+import LinkButton from "./ui/LinkButton";
+
 const DESCRIPTION_LIMIT = 100;
 const EXTRA_PHOTO_LIMIT = 3;
 
@@ -35,6 +37,12 @@ function TripCard({ trip }) {
           </a>
         </h2>
         <p className="m-0 leading-relaxed text-slate-500">{description}</p>
+
+        {trip.url && (
+          <LinkButton href={trip.url}>
+            อ่านต่อ
+          </LinkButton>
+        )}
 
         {trip.tags?.length > 0 && (
           <ul
